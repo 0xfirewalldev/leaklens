@@ -1,0 +1,46 @@
+name: LeakLens
+description: Scan the repository for credentials and fail the job on leaked secrets.
+author: 0xfirewalldev
+branding:
+  icon: eye
+  color: purple
+
+inputs:
+  paths:
+    description: Space-separated files or directories to scan.
+    required: false
+    default: "."
+  fail-on:
+    description: "Severity that fails the job: critical, high, medium, low, or none."
+    required: false
+    default: "high"
+  max-size:
+    description: Skip files larger than this many kilobytes.
+    required: false
+    default: "1024"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Build the scanner
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm install --no-audit --no-fund --silent
+        npm run build:cli --silent
+
+    - name: Scan for credentials
+      shell: bash
+      env:
+        LEAKLENS_PATHS: ${{ inputs.paths }}
+        LEAKLENS_FAIL_ON: ${{ inputs.fail-on }}
+        LEAKLENS_MAX_SIZE: ${{ inputs.max-size }}
+      run: |
+        node "$GITHUB_ACTION_PATH/dist-cli/leaklens.js" \
+          $LEAKLENS_PATHS \
+          --fail-on="$LEAKLENS_FAIL_ON" \
+          --max-size="$LEAKLENS_MAX_SIZE"

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - run: npm install --no-audit --no-fund
+
+      - name: Typecheck and unit tests
+        run: |
+          npx tsc --noEmit
+          npm test
+
+      - name: Build web app and CLI
+        run: |
+          npm run build:web
+          npm run build:cli
+
+      - name: CLI flags the leaky sample
+        run: |
+          set +e
+          node dist-cli/leaklens.js samples/leaky.env --fail-on=critical --no-color
+          code=$?
+          set -e
+          echo "exit code: $code"
+          test "$code" -eq 1
+
+      - name: CLI passes the clean sample
+        run: node dist-cli/leaklens.js samples/clean.env --fail-on=low --no-color
+
+  self-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund && npm run build:cli
+      - name: Scan the engine and CLI (test fixtures are intentionally leaky)
+        run: node dist-cli/leaklens.js src/core src/cli --fail-on=high --no-color
