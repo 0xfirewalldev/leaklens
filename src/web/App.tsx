@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { scanText } from "../core/scan";
 import { RULES } from "../core/rules";
 import type { Severity } from "../core/types";
@@ -238,6 +239,7 @@ export function App() {
         </span>
         <span className="footer-note">No telemetry. No network calls. Scan a real repo with the CLI.</span>
       </footer>
+      <SpeedInsights />
     </div>
   );
 }
