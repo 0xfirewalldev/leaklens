@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { scanText } from "../core/scan";
 import { RULES } from "../core/rules";
 import type { Severity } from "../core/types";
