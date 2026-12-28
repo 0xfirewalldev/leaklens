@@ -49,10 +49,10 @@ node dist-cli/leaklens.js .
 # 3. GitHub Action (see below)
 ```
 
-What the CLI prints:
+What the CLI prints (`node dist-cli/leaklens.js samples/leaky.env --fail-on=high`):
 
 ```
-leaklens v0.1.0 · 37 detectors · 1 files · 0.5 KB · 5ms
+leaklens v0.1.0 · 37 detectors · 1 files · 0.5 KB · 4ms
 
 samples/leaky.env
   CRITICAL  Database URL with password       :4 Zq7•••••••9wK
@@ -62,10 +62,14 @@ samples/leaky.env
   └ Confirm what this value unlocks, rotate it, and load it from a secret store.
   JWT_SIGNING_SECRET=b7f3••••••••••••••••1b3c
   MEDIUM    High-entropy password assignment :6 Qw8r••••••••••••••••X0cV
+  └ If this is a real credential, rotate it and load it from a secret store.
+  SMTP_PASSWORD=Qw8r••••••••••••••••X0cV
   MEDIUM    JSON Web Token                   :7 eyJh••••••••••••••••sR8U
+  └ Tokens in source are usually test fixtures — confirm it is not a live session or signing secret.
+  SESSION_TOKEN=eyJh••••••••••••••••sR8U
 
 4 findings · 1 critical · 1 high · 2 medium
-fail-on=critical → exit 1
+fail-on=high → exit 1
 ```
 
 Exit codes are the CI contract: `0` clean, `1` findings at or above `--fail-on`, `2` bad arguments (so a typo never
