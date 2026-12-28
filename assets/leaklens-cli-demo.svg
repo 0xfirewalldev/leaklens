@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="532" viewBox="0 0 1000 532" role="img" aria-label="LeakLens CLI scanning samples/leaky.env and reporting 4 findings">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#0a0e13"/></linearGradient>
+</defs>
+<rect width="1000" height="532" rx="14" fill="url(#bg)"/>
+<rect x="1" y="1" width="998" height="530" rx="13" fill="none" stroke="#30363d"/>
+<path d="M0 42 H1000" stroke="#21262d"/>
+<rect x="0" y="0" width="1000" height="42" rx="14" fill="#161b22"/>
+<rect x="0" y="28" width="1000" height="14" fill="#161b22"/>
+<circle cx="24" cy="21" r="6" fill="#ff5f56"/>
+<circle cx="44" cy="21" r="6" fill="#ffbd2e"/>
+<circle cx="64" cy="21" r="6" fill="#27c93f"/>
+<text x="500" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#8b98a5">leaklens — samples/leaky.env</text>
+<text x="28" y="80" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#7ee787">$ node dist-cli/leaklens.js samples/leaky.env --fail-on=high</text>
+<text x="28" y="124" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#8b98a5">leaklens v0.1.0 · 37 detectors · 1 files · 0.5 KB · 4ms</text>
+<text x="28" y="168" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#79c0ff">samples/leaky.env</text>
+<text x="28" y="190" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#ff7b72">  CRITICAL  Database URL with password       :4 Zq7•••••••9wK</text>
+<text x="28" y="212" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#8b98a5">  └ Rotate the database user&#x27;s password — the URL grants direct access to your data.</text>
+<text x="28" y="234" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#c9d1d9">  DATABASE_URL=postgres://app_user:Zq7•••••••9wK@db.prod-gh.internal:5432/app</text>
+<text x="28" y="256" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#ffa657">  HIGH      High-entropy secret assignment   :5 b7f3••••••••••••••••1b3c</text>
+<text x="28" y="278" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#8b98a5">  └ Confirm what this value unlocks, rotate it, and load it from a secret store.</text>
+<text x="28" y="300" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#c9d1d9">  JWT_SIGNING_SECRET=b7f3••••••••••••••••1b3c</text>
+<text x="28" y="322" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#e3b341">  MEDIUM    High-entropy password assignment :6 Qw8r••••••••••••••••X0cV</text>
+<text x="28" y="344" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#8b98a5">  └ If this is a real credential, rotate it and load it from a secret store.</text>
+<text x="28" y="366" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#c9d1d9">  SMTP_PASSWORD=Qw8r••••••••••••••••X0cV</text>
+<text x="28" y="388" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#e3b341">  MEDIUM    JSON Web Token                   :7 eyJh••••••••••••••••sR8U</text>
+<text x="28" y="410" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#8b98a5">  └ Tokens in source are usually test fixtures — confirm it is not a live session or signing secret.</text>
+<text x="28" y="432" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#c9d1d9">  SESSION_TOKEN=eyJh••••••••••••••••sR8U</text>
+<text x="28" y="476" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#e6edf3">4 findings · 1 critical · 1 high · 2 medium</text>
+<text x="28" y="498" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#ff7b72">fail-on=critical → exit 1</text>
+</svg>
