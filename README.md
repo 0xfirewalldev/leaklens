@@ -15,6 +15,12 @@ A zero-upload secret scanner for diffs, `.env` files and configs.
 
 ---
 
+## See it work
+
+![LeakLens CLI scanning samples/leaky.env and reporting 4 findings](assets/leaklens-cli-demo.svg)
+
+*Real terminal output from `node dist-cli/leaklens.js samples/leaky.env --fail-on=high` on the bundled sample file. Every value is masked and every credential in it is fake.*
+
 ## The problem
 
 A leaked credential is the cheapest way to lose a company. It usually happens the boring way: someone copies a
