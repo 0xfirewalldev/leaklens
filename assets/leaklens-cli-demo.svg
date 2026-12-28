@@ -27,5 +27,5 @@
 <text x="28" y="410" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#8b98a5">  └ Tokens in source are usually test fixtures — confirm it is not a live session or signing secret.</text>
 <text x="28" y="432" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="400" fill="#c9d1d9">  SESSION_TOKEN=eyJh••••••••••••••••sR8U</text>
 <text x="28" y="476" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#e6edf3">4 findings · 1 critical · 1 high · 2 medium</text>
-<text x="28" y="498" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#ff7b72">fail-on=critical → exit 1</text>
+<text x="28" y="498" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" font-weight="700" fill="#ff7b72">fail-on=high → exit 1</text>
 </svg>
